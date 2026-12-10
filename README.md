@@ -1,8 +1,10 @@
 # Pale Coins Ultrawide Fix
 
-> **Work in progress.** Not released yet: there is no download, only the source code. The text below describes the planned release.
+[![Download](https://img.shields.io/github/v/release/metankus/pale-coins-ultrawide-fix?label=download&style=flat-square)](https://github.com/metankus/pale-coins-ultrawide-fix/releases/latest) [![Downloads](https://img.shields.io/github/downloads/metankus/pale-coins-ultrawide-fix/total?style=flat-square)](https://github.com/metankus/pale-coins-ultrawide-fix/releases)
 
 An **ultrawide / widescreen fix for Pale Coins** on PC (21:9, e.g. 3440x1440): Hor+ view without stretching, HUD position options, menus kept in the centered 16:9 area.
+
+**[Download the latest version](https://github.com/metankus/pale-coins-ultrawide-fix/releases/latest)** (the `.zip` under Assets) and extract it into the game folder. Details below.
 
 ## What it does
 
@@ -74,8 +76,8 @@ at any time.
 
 - Made for the Steam version of Pale Coins (Windows, Steam build 27127876,
   version 1.2.1). Other versions are untested.
-- Tested at 3440x1440 in fullscreen. Other resolutions and aspect ratios use
-  the same code but are untested.
+- Tested at 3440x1440 in fullscreen, including several days of normal play.
+  Other resolutions and aspect ratios use the same code but are untested.
 - Do not combine it with another mod that also uses a version.dll file. Mods
   in the game's own mods folder are not affected.
 - Linux / Steam Deck (Proton), untested: Proton needs a DLL override. Set the

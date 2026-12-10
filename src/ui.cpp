@@ -222,12 +222,15 @@ static Decision Decide(const Ctx& c, double l, double r, bool fill) {
 
 // gpu scissor = the 16:9 area of the window (back buffer pixels) around one draw call. The game
 // itself never sets a scissor; the previous one (gpu_get_scissor struct) is put back after the draw.
+// OFF in 1.0.0: the release is the build the user played (without the clip); the clip was never
+// tested in game. For a later version: turn on, test the inventory slide-in (LogHud "-> clip").
+static const bool kClipSlideIns = false;
 static Hook *hScissorGet, *hScissorSet;
 struct ClipScope {
     bool on = false;
     RValue saved;
     explicit ClipScope(bool clip) {
-        if (!clip || !hScissorGet || !hScissorGet->orig || !hScissorSet || !hScissorSet->orig) return;
+        if (!kClipSlideIns || !clip || !hScissorGet || !hScissorGet->orig || !hScissorSet || !hScissorSet->orig) return;
         saved = CallBuiltinRV(hScissorGet, nullptr, 0, nullptr);
         RValue a[4] = { rv_real(g_gui.offX), rv_real(0), rv_real(g_gui.w * g_gui.scale), rv_real(g_gui.h * g_gui.scale) };
         CallBuiltinRV(hScissorSet, nullptr, 4, a);
